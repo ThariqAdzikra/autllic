@@ -1,0 +1,529 @@
+/* =========================================================
+   Autlic — Taskpane Styles
+   White card design · B&W · Full screen
+   ========================================================= */
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+  /* Warm off-white body — cards stand out */
+  background-color: #ebebeb;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force all text to inherit color — prevents WebView from overriding */
+*,
+*::before,
+*::after {
+  color: inherit;
+}
+
+/* ── Sideload ───────────────────────────────────────────── */
+.sideload-msg {
+  padding: 28px 20px;
+  text-align: center;
+  color: #888888;
+}
+.sideload-msg a {
+  color: #111111;
+}
+
+/* ── Full-height app shell ──────────────────────────────── */
+#app-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #111111;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BRAND HEADER
+   ══════════════════════════════════════════════════════════ */
+.brand-header {
+  background-color: #ffffff;
+  padding: 14px 16px 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e2e2e2;
+  flex-shrink: 0;
+}
+
+/* Italic "A" icon — black square, white letter */
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background-color: #111111;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 21px;
+  color: #ffffff;
+  user-select: none;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  color: #999999;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CONTENT AREA — fills remaining height
+   ══════════════════════════════════════════════════════════ */
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 11px 11px 14px;
+  gap: 9px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* ── Sections group stretches to fill ────────────────────── */
+.sections-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SECTION CARDS
+   ══════════════════════════════════════════════════════════ */
+.section-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 13px 14px 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Layered shadow for depth */
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  color: #111111;
+}
+
+/* Section label — tiny caps, light gray */
+.card-label {
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c0c0c0;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+  padding-left: 1px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RADIO GROUP — evenly spaced within card
+   ══════════════════════════════════════════════════════════ */
+.radio-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  user-select: none;
+  padding: 7px 8px;
+  border-radius: 6px;
+  margin: 0 -8px;
+  transition: background-color 0.12s;
+  color: #111111;
+  text-decoration: none;
+}
+.radio-label:hover {
+  background-color: #f4f4f4;
+}
+
+/* Hide native input */
+.radio-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Custom circle */
+.radio-custom {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+  flex-shrink: 0;
+}
+.radio-custom::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.radio-label input[type="radio"]:checked + .radio-custom {
+  border-color: #111111;
+  background-color: #111111;
+}
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+  opacity: 1;
+  transform: scale(1);
+}
+.radio-label input[type="radio"]:focus-visible + .radio-custom {
+  outline: 2px solid #999999;
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CHECKBOX GROUP — evenly spaced within card
+   ══════════════════════════════════════════════════════════ */
+.checkbox-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+  user-select: none;
+  padding: 7px 8px;
+  border-radius: 6px;
+  margin: 0 -8px;
+  transition: background-color 0.12s;
+  color: #111111;
+}
+.checkbox-label:hover {
+  background-color: #f4f4f4;
+}
+
+/* Hide native input */
+.checkbox-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Custom square */
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 4px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+  flex-shrink: 0;
+}
+.checkbox-custom::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: 1.5px solid #ffffff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+  border-color: #111111;
+  background-color: #111111;
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+  opacity: 1;
+}
+.checkbox-label input[type="checkbox"]:focus-visible + .checkbox-custom {
+  outline: 2px solid #999999;
+  outline-offset: 2px;
+}
+
+/* Shared control text */
+.control-text {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #111111;
+  line-height: 1.45;
+}
+
+/* ══════════════════════════════════════════════════════════
+   OUTPUT AREA
+   ══════════════════════════════════════════════════════════ */
+.output-area {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  color: #111111;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BUTTONS — pinned to bottom
+   ══════════════════════════════════════════════════════════ */
+.btn-group {
+  flex-shrink: 0;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Primary — solid black pill */
+.btn-primary {
+  width: 100%;
+  padding: 11px 20px;
+  background-color: #111111;
+  border: 2px solid #111111;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+  line-height: 1;
+}
+.btn-primary:hover {
+  background-color: #2a2a2a;
+  border-color: #2a2a2a;
+}
+.btn-primary:active {
+  background-color: #000000;
+  border-color: #000000;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid #999999;
+  outline-offset: 3px;
+}
+
+/* Secondary — ghost pill, inverts on hover */
+.btn-secondary {
+  width: 100%;
+  padding: 10px 20px;
+  background-color: transparent;
+  border: 1.5px solid #d4d4d4;
+  border-radius: 9999px;
+  color: #666666;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s,
+    color 0.14s;
+  line-height: 1;
+}
+.btn-secondary:hover {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+.btn-secondary:active {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid #999999;
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESULT OUTPUT  (rendered by taskpane.ts)
+   ══════════════════════════════════════════════════════════ */
+
+/* .section-label is injected by JS into result output */
+.section-label {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c0c0c0;
+  margin-bottom: 8px;
+}
+
+.result-summary {
+  background-color: #f9f9f9;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eeeeee;
+  color: #111111;
+}
+
+.result-section {
+  padding: 12px 14px;
+  color: #111111;
+}
+.result-section + .result-section {
+  border-top: 1px solid #eeeeee;
+}
+
+/* Stats list */
+.summary-stats {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: "Inter", sans-serif;
+  font-size: 12.5px;
+  color: #111111;
+}
+.summary-stats li {
+  line-height: 1.5;
+  color: #111111;
+}
+
+/* Term chips */
+.term-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.term-list li {
+  background-color: #f2f2f2;
+  border: 1px solid #e0e0e0;
+  border-radius: 9999px;
+  padding: 3px 11px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #333333;
+}
+.term-list li em {
+  font-style: italic;
+  font-family: "Lora", Georgia, serif;
+  color: #333333;
+}
+.skipped-list li {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.badge-preview {
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge-applied {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Status */
+.status-running {
+  padding: 18px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #666666;
+  margin: 0;
+}
+.status-error {
+  padding: 12px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #991b1b;
+  background-color: #fef2f2;
+  border-left: 3px solid #fecaca;
+  margin: 0;
+}

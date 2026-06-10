@@ -1,0 +1,104 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autlic</title>
+
+    <script
+      type="text/javascript"
+      src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+    ></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+  </head>
+
+  <body>
+    <section id="sideload-msg" class="sideload-msg">
+      <p>
+        Please
+        <a
+          target="_blank"
+          href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing"
+          >sideload</a
+        >
+        your add-in to see app body.
+      </p>
+    </section>
+
+    <main id="app-body" style="display: none">
+      <!-- Brand header -->
+      <header class="brand-header">
+        <div class="brand-icon" aria-hidden="true">A</div>
+        <div class="brand-info">
+          <h1 class="brand-name">Autlic</h1>
+          <p class="brand-sub">Auto Italic &bull; for Word</p>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="app-content">
+        <div class="sections-group">
+          <!-- Mode Scan -->
+          <div class="section-card">
+            <p class="card-label">Mode Scan</p>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="scanMode" id="modeSelection" value="selection" checked />
+                <span class="radio-custom"></span>
+                <span class="control-text">Scan teks yang dipilih</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="scanMode" id="modeDocument" value="document" />
+                <span class="radio-custom"></span>
+                <span class="control-text">Scan seluruh dokumen</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Opsi -->
+          <div class="section-card">
+            <p class="card-label">Opsi</p>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="optAcademic" checked />
+                <span class="checkbox-custom"></span>
+                <span class="control-text">Italic istilah akademik / teknis</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="optIgnoreCapital" />
+                <span class="checkbox-custom"></span>
+                <span class="control-text">Abaikan kata berawalan kapital</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="optPreview" />
+                <span class="checkbox-custom"></span>
+                <span class="control-text">Preview saja, jangan ubah dokumen</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output muncul di atas tombol -->
+        <div id="output-area" class="output-area" style="display: none">
+          <div id="output-content"></div>
+        </div>
+
+        <!-- Tombol — selalu di bawah -->
+        <div class="btn-group">
+          <button id="btnScan" class="btn-primary">Scan &amp; Italic</button>
+          <button id="btnClear" class="btn-secondary">Clear Output</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
